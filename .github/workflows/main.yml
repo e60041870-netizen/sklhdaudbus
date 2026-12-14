@@ -9,6 +9,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
       - name: Build Release x64
         shell: pwsh
         run: msbuild .\sklhdaudbus.sln /m /p:Configuration=Release /p:Platform=x64
