@@ -1,0 +1,22 @@
+name: Build sklhdaudbus
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Release x64
+        shell: pwsh
+        run: msbuild .\sklhdaudbus.sln /m /p:Configuration=Release /p:Platform=x64
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: sklhdaudbus-x64-release
+          path: '**/x64/Release/**'
+          if-no-files-found: error
+          retention-days: 7
